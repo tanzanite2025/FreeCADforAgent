@@ -289,7 +289,7 @@ def run_check(args: argparse.Namespace) -> int:
     if not args.no_pyright:
         pyright_code, _ = run_logged_command(
             "python-stubs-pyright",
-            ["pixi", "run", "pyright", "-p", "smoke/pyrightconfig.json"],
+            ["pixi", "run", "--locked", "pyright", "-p", "smoke/pyrightconfig.json"],
             stubs_dir,
             log_dir,
         )
