@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   update-crowdin:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     if: github.repository_owner == 'FreeCAD' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Harden the runner (Audit all outbound calls)
@@ -36,7 +36,7 @@ jobs:
       - name: Install Qt ≥ 6.8
         uses: jurplel/install-qt-action@a9c63c7c123f3069cff414e7e482d95dfa9d8125
         with:
-          aqtversion: "==3.1.*"
+          aqtversion: "==3.1.21"
           version: "6.8.3"
           host: "linux"
           target: "desktop"
@@ -45,11 +45,9 @@ jobs:
       - name: Setup Python & dependencies
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
-          python-version: "3.13"
+          python-version: "3.13.18"
       - name: Install Python packages
-        run: |
-          python3 -m pip install --upgrade pip
-          pip install pyside6
+        run: python3 -m pip install --require-hashes -r .github/requirements/crowdin-translations.txt
 
       - name: Gather translations from crowdin
         run: |

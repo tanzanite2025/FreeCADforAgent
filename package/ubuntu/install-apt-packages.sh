@@ -9,7 +9,7 @@ apt_update_retryable() {
   # The last delay should be zero so there's no wait after the last attempt
   for delay in 60 120 180 0; do
 
-    if sudo apt-get update -q --error-on=any 2>&1 | tee "$log"; then
+    if sudo apt-get -o Acquire::Check-Valid-Until=false update -q --error-on=any 2>&1 | tee "$log"; then
       return 0
     fi
 
@@ -24,6 +24,20 @@ apt_update_retryable() {
 
   return 1
 }
+
+# Keep Ubuntu build dependencies on the package set from this dated archive snapshot.
+ubuntu_apt_snapshot_timestamp="20261207T000000Z"
+ubuntu_apt_snapshot_uri="https://snapshot.ubuntu.com/ubuntu/${ubuntu_apt_snapshot_timestamp}/"
+ubuntu_apt_sources_file="/etc/apt/sources.list.d/ubuntu.sources"
+
+if [[ -f "$ubuntu_apt_sources_file" ]]; then
+  sudo sed -i "s#^URIs:.*#URIs: ${ubuntu_apt_snapshot_uri}#" "$ubuntu_apt_sources_file"
+elif [[ -f /etc/apt/sources.list ]]; then
+  sudo sed -i -E "s#https?://([[:alnum:].-]+\.)?ubuntu.com/ubuntu/?#${ubuntu_apt_snapshot_uri}#g" /etc/apt/sources.list
+else
+  echo "Could not find Ubuntu APT sources to pin to snapshot ${ubuntu_apt_snapshot_timestamp}" >&2
+  exit 1
+fi
 
 apt_update_retryable
 
@@ -103,4 +117,4 @@ packages=(
 )
 
 # Install all packages
-sudo apt-get install -y --no-install-recommends "${packages[@]}"
+sudo apt-get -o Acquire::Check-Valid-Until=false install -y --no-install-recommends "${packages[@]}"

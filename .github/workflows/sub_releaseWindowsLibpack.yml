@@ -173,7 +173,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          pixi global install "nsis[build=*_log*]"
+          pixi global install "nsis=3.11=*_log*" --pinning-strategy exact-version
           pixi_home="${PIXI_HOME:-${USERPROFILE:-$HOME}/.pixi}"
           makensis="$(find "${pixi_home}" -iname makensis.exe 2>/dev/null | head -n 1)"
           if [ -z "${makensis}" ]; then

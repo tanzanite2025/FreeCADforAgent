@@ -156,8 +156,7 @@ jobs:
 
       - name: Install Python stub smoke-check dependencies
         if: always()
-        run: |
-          python3 -m pip install --user uv
+        run: python3 -m pip install --user --require-hashes -r .github/requirements/python-stub-lint.txt
 
       - name: Pylint
         if: inputs.checkPylint && inputs.changedPythonFiles != '' && always()

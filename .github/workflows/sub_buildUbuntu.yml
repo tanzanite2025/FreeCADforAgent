@@ -22,7 +22,7 @@
 # ***************************************************************************
 
 # This is a build and test workflow for CI of FreeCAD.
-# This workflow aims at building and testing FreeCAD on Ubuntu 24.04 using GCC.
+# This workflow aims at building and testing FreeCAD on Ubuntu 26.04 using GCC.
 
 name: Build Ubuntu
 
@@ -99,8 +99,7 @@ jobs:
       - name: Install FreeCAD Python test dependencies
         run: |
           sudo apt-get install -y -qq python3-pip
-          python3 -m pip install --upgrade pip
-          python3 -m pip install ifcopenshell==0.8.5 --break-system-packages
+          python3 -m pip install --break-system-packages --require-hashes -r .github/requirements/ubuntu-build-tests.txt
 
       - name: Make needed directories, files and initializations
         id: Init
